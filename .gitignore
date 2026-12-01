@@ -7,3 +7,4 @@ env/
 .DS_Store
 static/graphs/*
 !static/graphs/.gitkeep
+

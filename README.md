@@ -30,17 +30,17 @@ It also supports **JFLAP (`.jff`) XML export** so you can directly open and veri
 
 ---
 
-## ✨ Features
+## ✨ Features (Milestone 1 + Milestone 2)
 
 1. **Enter NFA Configuration**: Define states ($Q$), input alphabet ($\Sigma$), start state ($q_0$), and final/accepting states ($F$).
-2. **Transition Function Builder**: Add normal transitions and $\varepsilon$-transitions dynamically.
-3. **One-Click Example Presets**: Load standard NFA or $\varepsilon$-NFA examples immediately.
+2. **Transition Function Builder & Presets**: Add normal transitions and $\varepsilon$-transitions dynamically, or load 4 built-in presets (*Ends in 01*, *With $\varepsilon$-transitions*, *Contains "ab"*, *Third symbol from end is 1*).
+3. **JFLAP (`.jff`) Import & Export**: Import an existing `.jff` file directly into the builder, or export `input_nfa.jff`, `converted_dfa.jff`, `minimized_dfa.jff`, and `converted_dfa.json`.
 4. **$\varepsilon$-Closure Table**: Automatically computes and displays $\varepsilon\text{-closure}(q)$ for every state in the NFA.
 5. **Step-by-Step Subset Construction Trace**: Logs every `move(T, a)` and `ε-closure(move(T, a))` calculation as new DFA states are discovered.
-6. **DFA Transition Table**: Clearly marks the start state (`→`), final states (`★`), and dead/trap states (`∅`).
-7. **Side-by-Side State Diagrams**: Renders both the input NFA and output DFA with double-circled accepting states and dashed $\varepsilon$-edges.
-8. **Interactive String Simulator**: Test any input string against the generated DFA and inspect the exact state-by-state execution path.
-9. **JFLAP Verification & Export**: Export both the input NFA (`input_nfa.jff`) and converted DFA (`converted_dfa.jff`) to verify equivalence in **JFLAP**.
+6. **DFA Minimization (Partition Refinement)**: Automatically minimizes the converted DFA using equivalence-class partition refinement ($P_0, P_1, \dots$), displaying the partition steps, minimized transition table, and minimized SVG diagram.
+7. **Side-by-Side State Diagrams**: Renders the input NFA, converted DFA, and minimized DFA with gold accepting rings and dashed $\varepsilon$-edges.
+8. **Interactive String Simulator & Path Replay**: Test any input string against the DFA, click any state pill, or replay the execution path step-by-step on the diagram.
+9. **Batch Equivalence Verifier (NFA vs. DFA)**: Run multiple comma-separated test strings simultaneously on **both** the original NFA and the converted DFA to prove language equivalence.
 
 ---
 
@@ -140,21 +140,27 @@ pip3 install -r requirements.txt
 
 # 3. Start the Flask server
 python3 app.py
+
+# 4. Run the automated test suite
+python3 -m unittest discover -s tests -v
 ```
 
-Open **`http://127.0.0.1:5000`** in your browser.
+Open **`http://127.0.0.1:5001`** in your browser.
 
 ---
 
 ## 📁 Project Structure
 
 ```text
-├── app.py                  # Flask backend, Subset Construction, ε-closure & JFLAP XML generator
+├── app.py                  # Flask backend, Subset Construction, DFA Minimization & JFLAP XML
 ├── requirements.txt        # Python dependencies (Flask, graphviz)
+├── tests/
+│   └── test_automata.py    # Unit tests for NFA→DFA, minimization, batch equivalence & JFLAP XML
 ├── templates/
 │   └── index.html          # Main UI template
 └── static/
-    ├── style.css           # Dark-theme responsive styling
-    ├── script.js           # Frontend logic, SVG automaton renderer, simulator & exports
+    ├── style.css           # Forest/gold/paper responsive styling
+    ├── script.js           # Frontend logic, SVG automaton renderer, simulator, import & exports
     └── graphs/             # Directory for Graphviz rendered SVGs
 ```
+
